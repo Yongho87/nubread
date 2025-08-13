@@ -1,0 +1,166 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    font-family: 'Noto Sans KR', 'Inter', system-ui, sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background-color: #F5F5DC; /* traditional cream background */
+    color: #654321;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply px-4 sm:px-6 lg:px-8;
+  }
+  
+  .content-max-width {
+    @apply max-w-7xl mx-auto;
+  }
+  
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .btn-primary {
+    @apply bg-traditional-brown hover:bg-traditional-darkbrown text-traditional-cream font-semibold py-2 px-4 rounded-lg transition duration-300 ease-in-out border border-traditional-darkbrown;
+  }
+  
+  .btn-secondary {
+    @apply bg-traditional-cream hover:bg-traditional-beige text-traditional-brown font-semibold py-2 px-4 rounded-lg transition duration-300 ease-in-out border border-traditional-brown;
+  }
+  
+  .card {
+    @apply bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300;
+    transform-style: preserve-3d;
+  }
+
+  .card-hover {
+    @apply bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300;
+    transform-style: preserve-3d;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-8px) rotateX(5deg) rotateY(2deg);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 10px 25px -5px rgba(217, 119, 6, 0.1);
+  }
+
+  .card-3d {
+    perspective: 1000px;
+  }
+
+  .card-3d .card-inner {
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+    cursor: default;
+  }
+
+  .card-3d:hover .card-inner {
+    transform: translateY(-12px) rotateX(8deg) rotateY(-3deg) scale(1.03);
+    box-shadow: 
+      0 32px 64px -12px rgba(0, 0, 0, 0.25), 
+      0 16px 32px -8px rgba(217, 119, 6, 0.15),
+      0 0 0 1px rgba(217, 119, 6, 0.05);
+  }
+  
+  /* 장바구니 버튼 전용 스타일 - 카드 호버 효과 간섭 방지 */
+  .cart-btn {
+    @apply bg-traditional-brown hover:bg-traditional-darkbrown text-traditional-cream font-semibold py-2.5 px-4 rounded-lg;
+    @apply transition-all duration-200 transform hover:scale-105 border border-traditional-darkbrown;
+    position: relative;
+    z-index: 50;
+    cursor: pointer;
+    pointer-events: auto;
+    outline: none;
+    box-shadow: 0 2px 4px rgba(101, 67, 33, 0.1);
+  }
+
+  .cart-btn:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  .cart-btn:active {
+    transform: scale(0.98);
+  }
+
+  .cart-btn.adding {
+    @apply bg-green-600 hover:bg-green-700;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .cart-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.9;
+  }
+
+  /* 기존 버튼 스타일 유지 */
+  .card-3d .btn-primary {
+    position: relative;
+    z-index: 30;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+
+  .card-3d .card-inner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 50%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .card-3d:hover .card-inner::before {
+    opacity: 1;
+  }
+  
+  /* Hero 배경 전환 애니메이션 */
+  .hero-background-transition {
+    transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  /* 떠다니는 이모지 애니메이션 */
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    33% {
+      transform: translateY(-20px) rotate(5deg);
+    }
+    66% {
+      transform: translateY(10px) rotate(-3deg);
+    }
+  }
+  
+  .floating-emoji {
+    animation: float 4s ease-in-out infinite;
+  }
+  
+  /* 배경 그라디언트 부드러운 전환 */
+  .smooth-gradient-transition {
+    transition: background 1.5s ease-in-out;
+  }
+  
+  /* 백드롭 블러 효과 개선 */
+  .backdrop-blur-smooth {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+}
